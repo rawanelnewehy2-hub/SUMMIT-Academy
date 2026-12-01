@@ -22,8 +22,8 @@ export async function submitForm(kind: string, data: Record<string, unknown>) {
   const url = import.meta.env.VITE_FORM_ENDPOINT as string | undefined
   if (!url) return { demo: true }
   const clean = Object.fromEntries(Object.entries(data).filter(([, v]) => typeof v === 'string'))
-  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ kind, ...clean }) })
-  if (!r.ok) throw new Error('submit failed')
+  const r = await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind, ...clean }) })
+  if (r.type !== 'opaque' && !r.ok) throw new Error('submit failed')
   return { demo: false }
 }
 
